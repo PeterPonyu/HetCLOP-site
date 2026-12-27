@@ -1,0 +1,24 @@
+{
+  "title": "Code, results and analysed corpus for: Calibration gains from added dispersion need not carry over to marker recovery in single-cell count decoders",
+  "description": "<p>Code and data for the article \"Calibration gains from added dispersion need not carry over to marker recovery in single-cell count decoders\" by Zeyu Fu.</p><p><strong>hetclop-3.0.3.tar.gz</strong> contains the analysis code, the saved results of every analysis, the scripts that draw the figures and tables, and the checks. <strong>hetclop-corpus-3.0.3.tar</strong> contains the analysed corpus: counts of 133,845 cells from 50 public single-cell datasets (49 from GEO and one from the Human Cell Atlas) on a shared panel of 2500 genes, with cell-type labels and the training, validation and test splits.</p><p><strong>Correction, 22 December 2026.</strong> The tables in these files list two of the 50 datasets under the wrong accession number. GSE72857 should be GSE255019, and GSE139369 should be PRJEB37166 (European Nucleotide Archive; Human Cell Atlas project 091cf39b-01bc-42e5-9437-f419a66c8a45). The data, cell-type labels, splits and results do not change. The corrected tables are in the GitHub repository.</p><p>To use the corpus, unpack both files and run <code>python scripts/restore_corpus.py /path/to/hetclop-corpus-3.0.3</code> in the code folder. The script puts the files where the analyses expect them and checks each one against its SHA-256 digest. The scGPT and Geneformer embeddings are not included; the code recomputes them from the public model weights. The README in the code archive explains how to rerun the analyses and rebuild the figures.</p><p>The code is also on GitHub: <a href=\"https://github.com/PeterPonyu/HetCLOP-site\">https://github.com/PeterPonyu/HetCLOP-site</a> (tag v3.0.3).</p><p>License: the code is under MIT; the results, figures and corpus are under CC BY 4.0. The source datasets keep their original terms.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "3.0.3",
+  "creators": [
+    {
+      "name": "Fu, Zeyu",
+      "orcid": "0009-0001-8329-0108",
+      "affiliation": "State Key Laboratory of Trauma and Chemical Poisoning, Institute of Combined Injury, Chongqing Engineering Research Center for Nanomedicine, College of Preventive Medicine, Army Medical University, Chongqing, China"
+    }
+  ],
+  "keywords": [
+    "single-cell generation",
+    "count decoders",
+    "dispersion",
+    "negative binomial",
+    "variance calibration",
+    "marker recovery",
+    "reproducibility"
+  ]
+}

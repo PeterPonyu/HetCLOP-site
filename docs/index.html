@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="theme.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration gains from added dispersion need not carry over to marker recovery in single-cell count decoders</title>
+<meta name="description" content="Code, result records and analysed corpus of the article, with an interactive view of the negative binomial distribution.">
+<link rel="canonical" href="https://peterponyu.github.io/HetCLOP-site/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peterponyu.github.io/HetCLOP-site/">
+<meta property="og:title" content="Calibration gains from added dispersion need not carry over to marker recovery in single-cell count decoders">
+<meta property="og:description" content="Code, result records and analysed corpus of the article, with an interactive view of the negative binomial distribution.">
+<meta property="og:image" content="https://peterponyu.github.io/HetCLOP-site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two count distributions with equal mean: a narrow green one above the axis and a wide magenta one below it.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/eczar-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="spread.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+  <a class="name" href="./" aria-current="page">HetCLOP</a>
+  <nav aria-label="On this page">
+    <a href="#archive">Archive and code</a>
+    <a href="#reproduce">Reproduction</a>
+  </nav>
+  <a class="home" href="https://peterponyu.github.io/">Zeyu Fu</a>
+  <button type="button" class="mode" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+</header>
+
+<main id="main">
+  <div class="opening">
+    <div class="title wrap">
+      <h1>Calibration gains from added dispersion need not carry over to marker recovery in <span class="nb">single-cell</span> count decoders</h1>
+      <p class="by">Zeyu Fu · <a href="https://orcid.org/0009-0001-8329-0108">ORCID 0009-0001-8329-0108</a></p>
+    </div>
+
+    <div class="about">
+      <p>Single-cell count decoders are often evaluated by the within-cell-type variance of their samples. The article compares dispersion choices at fixed predicted means on public single-cell datasets and evaluates variance calibration, marker recovery, cell-type classification and end-to-end generation separately.</p>
+      <p>This page links the code, the result records and the data.</p>
+    </div>
+
+    <section class="plate" aria-labelledby="plate-h">
+      <div class="wrap lead">
+        <h2 id="plate-h">Equal mean, <b>4.9&nbsp;times</b> the variance</h2>
+        <p>One gene in two cell types; bars show the share of cells with each count. The knob on the axis sets the mean, the sliders set the dispersion.</p>
+      </div>
+      <div class="wrap sheet">
+        <div class="field" id="field">
+          <div class="band a"></div>
+          <div class="axis"></div>
+          <div class="band b"></div>
+          <svg id="dist" role="img" aria-labelledby="dist-t"><title id="dist-t">Two count distributions with the same average. The upper one is narrow, the lower one is wide with many zeros and a long tail.</title></svg>
+          <div class="read a">
+            <p class="big"><span id="va">7.8</span></p>
+            <p class="lab"><b>Cell type A</b><span>variance</span><span><i class="hollow"></i><span id="za">0.5</span> % zeros</span></p>
+            <label class="ctl"><span>Dispersion <output id="oa" for="da">0.05</output></span><input id="da" type="range" min="0" max="1" step="0.01" value="0.05" aria-label="Dispersion in cell type A"></label>
+          </div>
+          <div class="read b">
+            <p class="big"><span id="vb">38.4</span></p>
+            <p class="lab"><b>Cell type B</b><span>variance</span><span><i class="hollow"></i><span id="zb">12.7</span> % zeros</span></p>
+            <label class="ctl"><span>Dispersion <output id="ob" for="db">0.90</output></span><input id="db" type="range" min="0" max="1" step="0.01" value="0.9" aria-label="Dispersion in cell type B"></label>
+          </div>
+          <input id="mean" class="mean" type="range" min="1" max="10" step="0.1" value="6" aria-label="Mean count in both cell types"><output id="om" class="knob" for="mean" aria-hidden="true">6.0</output>
+        </div>
+        <figure class="mv">
+          <svg id="mv" role="img" aria-labelledby="mv-t"><title id="mv-t">Variance against average. Two points at the same average lie on two curves, one for each dispersion.</title></svg>
+        </figure>
+      </div>
+      <div class="wrap below">
+        <div class="formula">
+          <table>
+            <caption>Negative binomial distribution computed from this formula. Darker zone: mean ± one standard deviation; hollow bar: share of zeros. At dispersion 0 the distribution is Poisson, and the variance equals the mean.</caption>
+            <thead><tr><th scope="col">variance</th><td>=</td><th scope="col">mean</th><td>+</td><th scope="col">dispersion</th><td>×</td><th scope="col">mean²</th></tr></thead>
+            <tbody>
+              <tr class="a"><td id="fa1">7.8</td><td>=</td><td class="m" id="fa2">6.0</td><td>+</td><td id="fa3">0.05</td><td>×</td><td class="m" id="fa4">6.0²</td></tr>
+              <tr class="b"><td id="fb1">38.4</td><td>=</td><td class="m" id="fb2">6.0</td><td>+</td><td id="fb3">0.90</td><td>×</td><td class="m" id="fb4">6.0²</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <dl class="terms">
+          <dt>Dispersion</dt><dd>Excess of the variance of the counts over their mean. It changes the width of the distribution and leaves the mean (long line) in place.</dd>
+          <dt>Count decoder</dt><dd>The part of a generative model that assigns a distribution of counts to every gene of a cell. A sample from it is an artificial cell.</dd>
+          <dt>Marker gene</dt><dd>A gene whose expression distinguishes one cell type from the others.</dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap text">
+    <section id="archive" aria-labelledby="archive-h">
+      <h2 id="archive-h">Archive and code</h2>
+      <dl>
+        <dt>Article</dt><dd>Zeyu Fu. <i>Calibration gains from added dispersion need not carry over to marker recovery in single-cell count decoders.</i> PeerJ Computer Science, in press.</dd>
+        <dt>Archive</dt><dd><a href="https://doi.org/10.5281/zenodo.21524011">doi:10.5281/zenodo.21524011</a><br>Code and analysed corpus (counts, cell-type labels and splits).</dd>
+        <dt>Code</dt><dd><a href="https://github.com/PeterPonyu/HetCLOP-site">github.com/PeterPonyu/HetCLOP-site</a><br>Tag <code>v3.0.3</code> corresponds to the code archive.</dd>
+        <dt>Source data</dt><dd>Public GEO and Human Cell Atlas datasets, listed in <a href="https://github.com/PeterPonyu/HetCLOP-site/blob/main/revisions/major-revision/manuscript/figs/dataset_table.csv">dataset_table.csv</a>.<br><span id="correction">Accession numbers corrected after version 3.0.3: GSE255019 (listed as GSE72857) and PRJEB37166 (listed as GSE139369).</span></dd>
+        <dt>Licence</dt><dd>Code: MIT. Result records, figures and corpus: CC BY 4.0. Source datasets: original terms.</dd>
+        <dt>Citation</dt><dd>Article and archive DOI, see <a href="https://github.com/PeterPonyu/HetCLOP-site/blob/main/CITATION.cff">CITATION.cff</a>.</dd>
+      </dl>
+    </section>
+
+    <div class="stack">
+    <section id="reproduce" aria-labelledby="reproduce-h">
+      <h2 id="reproduce-h">Reproduction</h2>
+      <div class="code"><button type="button" class="copy" data-copy="cmd">Copy</button>
+<pre id="cmd" tabindex="0" aria-label="Commands"><code>git clone https://github.com/PeterPonyu/HetCLOP-site.git
+cd HetCLOP-site
+# download hetclop-corpus-3.0.3.tar from the archive and unpack it, then
+python scripts/restore_corpus.py /path/to/hetclop-corpus-3.0.3
+python revisions/major-revision/evidence/followup_macros.py
+python revisions/major-revision/evidence/verify_followup_experiments.py</code></pre></div>
+      <p>The <a href="https://github.com/PeterPonyu/HetCLOP-site#readme">README</a> lists the requirements, the computation of the scGPT and Geneformer embeddings, and the figure build.</p>
+    </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <a href="https://peterponyu.github.io/">Zeyu Fu</a>
+  <a href="https://github.com/PeterPonyu/HetCLOP-site">Code on GitHub</a>
+  <a href="https://doi.org/10.5281/zenodo.21524011">Archive on Zenodo</a>
+</footer>
+</body>
+</html>
